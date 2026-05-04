@@ -1,0 +1,6 @@
+{
+  "Name": "BankLoanRobot2",
+  "ProjectType": "Process",
+  "Description": "Processus vierge",
+  "MainFile": "Main.xaml"
+}

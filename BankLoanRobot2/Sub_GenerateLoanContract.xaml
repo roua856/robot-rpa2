@@ -1,0 +1,202 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Sub_GenerateLoanContract" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="success" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="contractFilePath" Type="OutArgument(x:String)" />
+    <x:Property Name="connectionString" Type="InArgument(x:String)" />
+    <x:Property Name="monthlyEMI" Type="InArgument(x:Decimal)" />
+    <x:Property Name="tenureMonths" Type="InArgument(x:Int32)" />
+    <x:Property Name="interestRate" Type="InArgument(x:Decimal)" />
+    <x:Property Name="approvedAmount" Type="InArgument(x:Decimal)" />
+    <x:Property Name="loanType" Type="InArgument(x:String)" />
+    <x:Property Name="applicantName" Type="InArgument(x:String)" />
+    <x:Property Name="applicationID" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Sub_GenerateLoanContract_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Sub_GenerateLoanContract" sap:VirtualizedContainerService.HintSize="618,1186.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="451.2,1163.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Essayer" sap:VirtualizedContainerService.HintSize="449.6,567.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="Try&#xD;&#xA;    Dim templatePath As String = &quot;C:\RPA\Robot2\Templates\LoanContractTemplate.txt&quot;&#xD;&#xA;    Dim contractFolder As String = &quot;C:\RPA\Robot2\Contracts&quot;&#xD;&#xA;    System.IO.Directory.CreateDirectory(contractFolder)&#xD;&#xA;    &#xD;&#xA;    Dim template As String = System.IO.File.ReadAllText(templatePath)&#xD;&#xA;    &#xD;&#xA;    Dim r As Double = CDbl(interestRate) / 100.0 / 12.0&#xD;&#xA;    Dim n As Integer = tenureMonths&#xD;&#xA;    Dim p As Double = CDbl(approvedAmount)&#xD;&#xA;    Dim emi As Double = 0&#xD;&#xA;    If r &gt; 0 AndAlso n &gt; 0 Then&#xD;&#xA;        Dim power As Double = Math.Pow(1.0 + r, n)&#xD;&#xA;        emi = (p * r * power) / (power - 1.0)&#xD;&#xA;    End If&#xD;&#xA;    &#xD;&#xA;    Dim contractContent As String = template&#xD;&#xA;    contractContent = contractContent.Replace(&quot;{{APPLICATION_ID}}&quot;, applicationID)&#xD;&#xA;    contractContent = contractContent.Replace(&quot;{{APPLICANT_NAME}}&quot;, applicantName)&#xD;&#xA;    contractContent = contractContent.Replace(&quot;{{LOAN_TYPE}}&quot;, loanType)&#xD;&#xA;    contractContent = contractContent.Replace(&quot;{{APPROVED_AMOUNT}}&quot;, approvedAmount.ToString(&quot;N2&quot;))&#xD;&#xA;    contractContent = contractContent.Replace(&quot;{{INTEREST_RATE}}&quot;, interestRate.ToString(&quot;F2&quot;))&#xD;&#xA;    contractContent = contractContent.Replace(&quot;{{TENURE_MONTHS}}&quot;, tenureMonths.ToString())&#xD;&#xA;    contractContent = contractContent.Replace(&quot;{{MONTHLY_EMI}}&quot;, Math.Round(emi, 2).ToString(&quot;N2&quot;))&#xD;&#xA;    contractContent = contractContent.Replace(&quot;{{CONTRACT_DATE}}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd&quot;))&#xD;&#xA;    &#xD;&#xA;    contractFilePath = System.IO.Path.Combine(contractFolder, applicationID &amp; &quot;_Contract.txt&quot;)&#xD;&#xA;    System.IO.File.WriteAllText(contractFilePath, contractContent)&#xD;&#xA;    &#xD;&#xA;    success = True&#xD;&#xA;Catch ex As Exception&#xD;&#xA;    contractFilePath = &quot;&quot;&#xD;&#xA;    success = False&#xD;&#xA;End Try" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,196.8" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="applicationID">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="applicationID" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="applicantName">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="applicantName" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="loanType">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="loanType" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="approvedAmount">
+                <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="approvedAmount" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="interestRate">
+                <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="interestRate" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="tenureMonths">
+                <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="tenureMonths" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="monthlyEMI">
+                <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="monthlyEMI" />
+              </InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="contractFilePath">
+                <VisualBasicReference x:TypeArguments="x:String" ExpressionText="contractFilePath" />
+              </OutArgument>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="success">
+                <VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="success" />
+              </OutArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="Try&#xD;&#xA;    Dim conn As New System.Data.Odbc.OdbcConnection(connectionString)&#xD;&#xA;    conn.Open()&#xD;&#xA;    Dim contractID As String = &quot;CON-&quot; &amp; DateTime.Now.ToString(&quot;yyyyMMddHHmmss&quot;)&#xD;&#xA;    Dim sql As String = &quot;INSERT INTO LoanContracts &quot; &amp;&#xD;&#xA;        &quot;(ContractID, ApplicationID, ContractFilePath, ContractDate, &quot; &amp;&#xD;&#xA;        &quot;InterestRate, LoanTenureMonths, ApprovedAmount, Status) &quot; &amp;&#xD;&#xA;        &quot;VALUES ('&quot; &amp; contractID &amp; &quot;', '&quot; &amp; applicationID &amp; &quot;', '&quot; &amp;&#xD;&#xA;        contractFilePath &amp; &quot;', NOW(), &quot; &amp;&#xD;&#xA;        interestRate.ToString().Replace(&quot;,&quot;,&quot;.&quot;) &amp; &quot;, &quot; &amp;&#xD;&#xA;        tenureMonths.ToString() &amp; &quot;, &quot; &amp;&#xD;&#xA;        approvedAmount.ToString().Replace(&quot;,&quot;,&quot;.&quot;) &amp; &quot;, 'Draft')&quot;&#xD;&#xA;    Dim cmd As New System.Data.Odbc.OdbcCommand(sql, conn)&#xD;&#xA;    cmd.ExecuteNonQuery()&#xD;&#xA;    conn.Close()&#xD;&#xA;Catch ex As Exception&#xD;&#xA;End Try" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,196.8" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="applicationID">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="applicationID" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="approvedAmount">
+                <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="approvedAmount" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="interestRate">
+                <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="interestRate" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="tenureMonths">
+                <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="tenureMonths" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="contractFilePath">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="contractFilePath" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="connectionString">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="connectionString" />
+              </InArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+          <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="WriteLine_1" Text="[&quot;Contract generated: &quot; + contractFilePath]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,348" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[success]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="WriteLine_2" Text="[&quot;Contract generation failed: &quot; + exception.Message]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Enfin" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

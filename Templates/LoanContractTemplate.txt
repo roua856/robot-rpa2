@@ -1,0 +1,18 @@
+LOAN AGREEMENT
+
+Application ID: {{APPLICATION_ID}}
+Applicant Name: {{APPLICANT_NAME}}
+Loan Type: {{LOAN_TYPE}}
+Approved Amount: {{APPROVED_AMOUNT}}
+Interest Rate: {{INTEREST_RATE}}%
+Loan Tenure: {{TENURE_MONTHS}} months
+Monthly EMI: {{MONTHLY_EMI}}
+Contract Date: {{CONTRACT_DATE}}
+
+Terms and Conditions:
+1. The applicant agrees to pay monthly EMI on time.
+2. Late payment will incur penalty charges.
+3. The bank reserves the right to take legal action.
+
+Signed by Applicant: _______________
+Signed by Officer: _______________

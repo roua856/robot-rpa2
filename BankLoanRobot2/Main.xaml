@@ -1,0 +1,523 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="618,5560.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="errorDetail" />
+      <Variable x:TypeArguments="s:DateTime" Name="itemStartTime" />
+      <Variable x:TypeArguments="x:String" Name="kycMissing" />
+      <Variable x:TypeArguments="x:String" Name="amlReason" />
+      <Variable x:TypeArguments="x:Boolean" Name="contractOK" />
+      <Variable x:TypeArguments="x:String" Name="newContractID" />
+      <Variable x:TypeArguments="x:Boolean" Name="doContract" />
+      <Variable x:TypeArguments="x:Int32" Name="smtpPort">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" Value="587" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:String" Name="smtpPassword" />
+      <Variable x:TypeArguments="x:String" Name="smtpUsername" />
+      <Variable x:TypeArguments="x:String" Name="smtpServer" />
+      <Variable x:TypeArguments="x:String" Name="alertEmail" />
+      <Variable x:TypeArguments="x:String" Name="loanOfficerEmail" />
+      <Variable x:TypeArguments="x:String" Name="contractOutputFolder">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:String">C:\RPA\Robot2\Contracts</Literal>
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:String" Name="contractTemplateFolder">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:String">C:\RPA\Robot2\Templates</Literal>
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Boolean" Name="queueOK" />
+      <Variable x:TypeArguments="x:Boolean" Name="dbOK" />
+      <Variable x:TypeArguments="x:Int32" Name="itemsRejected">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Int32" Name="itemsApproved">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Int32" Name="itemsProcessed">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Boolean" Name="loopActive" />
+      <Variable x:TypeArguments="x:Boolean" Name="hasQueueItem" />
+      <Variable x:TypeArguments="x:Decimal" Name="calculatedEMI" />
+      <Variable x:TypeArguments="x:String" Name="contractPDF" />
+      <Variable x:TypeArguments="x:Int32" Name="approvedTenure" />
+      <Variable x:TypeArguments="x:Decimal" Name="approvedRate" />
+      <Variable x:TypeArguments="x:Decimal" Name="approvedAmt" />
+      <Variable x:TypeArguments="x:String" Name="officerName" />
+      <Variable x:TypeArguments="x:String" Name="officerDecision" />
+      <Variable x:TypeArguments="x:String" Name="currentAMLStatus" />
+      <Variable x:TypeArguments="x:String" Name="currentKYCStatus" />
+      <Variable x:TypeArguments="x:String" Name="currentScoreBreakdown" />
+      <Variable x:TypeArguments="x:Decimal" Name="currentLTI" />
+      <Variable x:TypeArguments="x:Decimal" Name="currentDTI" />
+      <Variable x:TypeArguments="x:String" Name="currentRiskLevel" />
+      <Variable x:TypeArguments="x:Int32" Name="currentCreditScore" />
+      <Variable x:TypeArguments="x:String" Name="currentEmployment" />
+      <Variable x:TypeArguments="x:String" Name="currentLoanType" />
+      <Variable x:TypeArguments="x:Decimal" Name="currentMonthlyIncome" />
+      <Variable x:TypeArguments="x:Decimal" Name="currentLoanAmount" />
+      <Variable x:TypeArguments="x:String" Name="currentEmail" />
+      <Variable x:TypeArguments="x:String" Name="currentApplicantName" />
+      <Variable x:TypeArguments="x:String" Name="currentAppID" />
+      <Variable x:TypeArguments="ui:QueueItem" Name="currentQueueItem" />
+      <Variable x:TypeArguments="x:Int32" Name="queueMaxItems">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" Value="50" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:String" Name="orchestratorQueueName">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:String">LoanApplicationsQueue</Literal>
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:String" Default="DSN=loandb;" Name="databaseConnectionString" />
+      <Variable x:TypeArguments="x:String" Name="currentApplicantPhone" />
+      <Variable x:TypeArguments="x:String" Name="officerNotes" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="System.IO.Directory.CreateDirectory(&quot;C:\RPA\Robot2\Contracts&quot;)&#xD;&#xA;System.IO.Directory.CreateDirectory(&quot;C:\RPA\Robot2\Templates&quot;)&#xD;&#xA;System.IO.Directory.CreateDirectory(&quot;C:\RPA\Robot2\Logs\Daily&quot;)&#xD;&#xA;System.IO.Directory.CreateDirectory(&quot;C:\RPA\Robot2\Logs\Archive&quot;)&#xD;&#xA;System.IO.Directory.CreateDirectory(&quot;C:\RPA\Robot2\Logs\Reports&quot;)&#xD;&#xA;databaseConnectionString = &quot;Data Source=localhost;Initial Catalog=LoanProcessingDB;Integrated Security=true;&quot;&#xD;&#xA;orchestratorQueueName = &quot;LoanApplicationsQueue&quot;&#xD;&#xA;loanOfficerEmail = &quot;loanofficer@yourbank.com&quot;&#xD;&#xA;alertEmail = &quot;it-ops@yourbank.com&quot;&#xD;&#xA;smtpUsername = &quot;&quot;&#xD;&#xA;smtpPassword = &quot;&quot;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="556.8,196.8" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="databaseConnectionString">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="databaseConnectionString" />
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="loanOfficerEmail">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="loanOfficerEmail" />
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="orchestratorQueueName">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="orchestratorQueueName" />
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="alertEmail">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="alertEmail" />
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="smtpUsername">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="smtpUsername" />
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="smtpPassword">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="smtpPassword" />
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_CheckDatabaseConnection - Invoke Workflow File (Sub_CheckDatabaseConnection.xaml)" sap:VirtualizedContainerService.HintSize="556.8,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Sub_CheckDatabaseConnection.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="errorDetail">[errorDetail]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="isConnected">[dbOK]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_CheckQueueConnection - Invoke Workflow File (Sub_CheckQueueConnection.xaml)" sap:VirtualizedContainerService.HintSize="556.8,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Sub_CheckQueueConnection.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="errorDetail">[errorDetail]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="isReachable">[queueOK]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="queueName">[orchestratorQueueName]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="556.8,122.4" sap2010:WorkflowViewState.IdRef="WriteLine_1" Text="Robot 2 initialized successfully!" />
+    <Assign sap:VirtualizedContainerService.HintSize="556.8,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[loopActive]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="556.8,4226.4" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1">
+      <ui:InterruptibleDoWhile.Body>
+        <Sequence DisplayName="Corps" sap:VirtualizedContainerService.HintSize="555.2,4096" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_ReadNextQueueItem - Invoke Workflow File (Sub_ReadNextQueueItem.xaml)" sap:VirtualizedContainerService.HintSize="521.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Sub_ReadNextQueueItem.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="hasItem">[hasQueueItem]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="loanType">[currentLoanType]</OutArgument>
+              <OutArgument x:TypeArguments="x:Decimal" x:Key="monthlyIncome">[currentMonthlyIncome]</OutArgument>
+              <OutArgument x:TypeArguments="x:Decimal" x:Key="loanAmount">[currentLoanAmount]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="applicantName">[currentApplicantName]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</OutArgument>
+              <OutArgument x:TypeArguments="ui:QueueItem" x:Key="queueItem">[currentQueueItem]</OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="queueName">[orchestratorQueueName]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <If Condition="[Not hasQueueItem]" sap:VirtualizedContainerService.HintSize="521.6,3860" sap2010:WorkflowViewState.IdRef="If_1">
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="520,348" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[loopActive]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="486.4,113.6" sap2010:WorkflowViewState.IdRef="WriteLine_2" Text="Queue is empty — Robot 2 will exit" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="520,3382.4" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Int32">[itemsProcessed]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Int32">[itemsProcessed + 1]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_LoadApplicationFromDB - Invoke Workflow File (Sub_LoadApplicationFromDB.xaml)" sap:VirtualizedContainerService.HintSize="486.4,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Sub_LoadApplicationFromDB.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[dbOK]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="currentStatus" />
+                    <OutArgument x:TypeArguments="x:String" x:Key="employmentStatus">[currentEmployment]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="loanPurpose">[currentLoanType]</OutArgument>
+                    <OutArgument x:TypeArguments="x:Decimal" x:Key="monthlyIncome">[currentMonthlyIncome]</OutArgument>
+                    <OutArgument x:TypeArguments="x:Decimal" x:Key="loanAmountRequested">[currentLoanAmount]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="loanType">[currentLoanType]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="applicantPhone">[currentApplicantPhone]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="applicantEmail">[currentEmail]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="applicantName">[currentApplicantName]</OutArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_CalculateCreditScore - Invoke Workflow File (Sub_CalculateCreditScore.xaml)" sap:VirtualizedContainerService.HintSize="486.4,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Sub_CalculateCreditScore.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <OutArgument x:TypeArguments="x:String" x:Key="scoreBreakdownJSON">[currentScoreBreakdown]</OutArgument>
+                    <OutArgument x:TypeArguments="x:Decimal" x:Key="ltiRatio">[currentLTI]</OutArgument>
+                    <OutArgument x:TypeArguments="x:Decimal" x:Key="dtiRatio">[currentDTI]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="riskLevel">[currentRiskLevel]</OutArgument>
+                    <OutArgument x:TypeArguments="x:Int32" x:Key="creditScore">[currentCreditScore]</OutArgument>
+                    <InArgument x:TypeArguments="x:Decimal" x:Key="existingDebtMonthly">0</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="loanType">[currentLoanType]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="employmentStatus">[currentEmployment]</InArgument>
+                    <InArgument x:TypeArguments="x:Decimal" x:Key="loanAmountRequested">[currentLoanAmount]</InArgument>
+                    <InArgument x:TypeArguments="x:Decimal" x:Key="monthlyIncome">[currentMonthlyIncome]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_SaveCreditScore - Invoke Workflow File (Sub_SaveCreditScore.xaml)" sap:VirtualizedContainerService.HintSize="486.4,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="Sub_SaveCreditScore.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[dbOK]</OutArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="scoreBreakdownJSON">[currentScoreBreakdown]</InArgument>
+                    <InArgument x:TypeArguments="x:Decimal" x:Key="ltiRatio">[currentLTI]</InArgument>
+                    <InArgument x:TypeArguments="x:Decimal" x:Key="dtiRatio">[currentDTI]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="riskLevel">[currentRiskLevel]</InArgument>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="creditScore">[currentCreditScore]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <If Condition="[currentCreditScore &lt; 50]" sap:VirtualizedContainerService.HintSize="486.4,2620" sap2010:WorkflowViewState.IdRef="If_2">
+                  <If.Then>
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484.8,577.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_AutoRejectApplication - Invoke Workflow File (Sub_AutoRejectApplication.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Sub_AutoRejectApplication.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <OutArgument x:TypeArguments="x:Boolean" x:Key="success" />
+                          <InArgument x:TypeArguments="x:String" x:Key="smtpPassword">[smtpPassword]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="smtpUsername">[smtpUsername]</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="smtpPort">[smtpPort]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="smtpServer">[smtpServer]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="riskLevel">[currentRiskLevel]</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="creditScore">[currentCreditScore]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicantEmail">[currentEmail]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicantName">[currentApplicantName]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Int32">[itemsRejected]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Int32">[itemsRejected + 1]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_SetQueueItemStatus - Invoke Workflow File (Sub_SetQueueItemStatus.xaml)" sap:VirtualizedContainerService.HintSize="451.2,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_18" UnSafe="False" WorkflowFileName="Sub_SetQueueItemStatus.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="errorMessage">
+                            <Literal x:TypeArguments="x:String" Value="" />
+                          </InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="status">Failed</InArgument>
+                          <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[contractOK]</OutArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484.8,1912.8" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_ValidateKYC - Invoke Workflow File (Sub_ValidateKYC.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="Sub_ValidateKYC.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[dbOK]</OutArgument>
+                          <OutArgument x:TypeArguments="x:String" x:Key="missingDocuments">[kycMissing]</OutArgument>
+                          <OutArgument x:TypeArguments="x:String" x:Key="kycStatus">[currentKYCStatus]</OutArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_CheckAML - Invoke Workflow File (Sub_CheckAML.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="Sub_CheckAML.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[dbOK]</OutArgument>
+                          <OutArgument x:TypeArguments="x:String" x:Key="amlReason">[amlReason]</OutArgument>
+                          <OutArgument x:TypeArguments="x:String" x:Key="amlStatus">[currentAMLStatus]</OutArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+                          <InArgument x:TypeArguments="x:Decimal" x:Key="loanAmount">[currentLoanAmount]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicantName">[currentApplicantName]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_PresentManualReviewForm - Invoke Workflow File (Sub_PresentManualReviewForm.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="Sub_PresentManualReviewForm.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <OutArgument x:TypeArguments="x:String" x:Key="officerNotes">[officerNotes]</OutArgument>
+                          <OutArgument x:TypeArguments="x:Int32" x:Key="tenureMonths">[approvedTenure]</OutArgument>
+                          <OutArgument x:TypeArguments="x:Decimal" x:Key="approvedAmount">[approvedAmt]</OutArgument>
+                          <OutArgument x:TypeArguments="x:Decimal" x:Key="interestRate">[approvedRate]</OutArgument>
+                          <OutArgument x:TypeArguments="x:String" x:Key="officerName">[officerName]</OutArgument>
+                          <OutArgument x:TypeArguments="x:String" x:Key="decision">[officerDecision]</OutArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="employmentStatus">[currentEmployment]</InArgument>
+                          <InArgument x:TypeArguments="x:Decimal" x:Key="dtiRatio">[currentDTI]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="riskLevel">[currentRiskLevel]</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="creditScore">[currentCreditScore]</InArgument>
+                          <InArgument x:TypeArguments="x:Decimal" x:Key="monthlyIncome">[currentMonthlyIncome]</InArgument>
+                          <InArgument x:TypeArguments="x:Decimal" x:Key="loanAmount">[currentLoanAmount]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="loanType">[currentLoanType]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicantName">[currentApplicantName]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_ProcessApprovalDecision - Invoke Workflow File (Sub_ProcessApprovalDecision.xaml)" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_14" UnSafe="False" WorkflowFileName="Sub_ProcessApprovalDecision.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <OutArgument x:TypeArguments="x:Boolean" x:Key="success" />
+                          <OutArgument x:TypeArguments="x:Boolean" x:Key="proceedToContract">[doContract]</OutArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="tenureMonths">[approvedTenure]</InArgument>
+                          <InArgument x:TypeArguments="x:Decimal" x:Key="interestRate">[approvedRate]</InArgument>
+                          <InArgument x:TypeArguments="x:Decimal" x:Key="approvedAmount">[approvedAmt]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="officerNotes">[officerNotes]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="officerName">[officerName]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicantEmail">[currentEmail]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicantName">[currentApplicantName]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="decision">[officerDecision]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <If Condition="[doContract]" sap:VirtualizedContainerService.HintSize="451.2,1148.8" sap2010:WorkflowViewState.IdRef="If_3">
+                        <If.Then>
+                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,929.6" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_GenerateLoanContract - Invoke Workflow File (Sub_GenerateLoanContract.xaml)" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_15" UnSafe="False" WorkflowFileName="Sub_GenerateLoanContract.xaml">
+                              <ui:InvokeWorkflowFile.Arguments>
+                                <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[contractOK]</OutArgument>
+                                <OutArgument x:TypeArguments="x:String" x:Key="contractFilePath">[contractPDF]</OutArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+                                <InArgument x:TypeArguments="x:Decimal" x:Key="monthlyEMI">[calculatedEMI]</InArgument>
+                                <InArgument x:TypeArguments="x:Int32" x:Key="tenureMonths">[approvedTenure]</InArgument>
+                                <InArgument x:TypeArguments="x:Decimal" x:Key="interestRate">[approvedRate]</InArgument>
+                                <InArgument x:TypeArguments="x:Decimal" x:Key="approvedAmount">[approvedAmt]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="loanType">[currentLoanType]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="applicantName">[currentApplicantName]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                              </ui:InvokeWorkflowFile.Arguments>
+                            </ui:InvokeWorkflowFile>
+                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_SendContractForSignature - Invoke Workflow File (Sub_SendContractForSignature.xaml)" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_16" UnSafe="False" WorkflowFileName="Sub_SendContractForSignature.xaml">
+                              <ui:InvokeWorkflowFile.Arguments>
+                                <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[contractOK]</OutArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                                <InArgument x:TypeArguments="x:Decimal" x:Key="monthlyEMI">[calculatedEMI]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="officerEmail">[loanOfficerEmail]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="applicantName">[currentApplicantName]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="applicantEmail">[currentEmail]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="contractFilePath">[contractPDF]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="contractID">[newContractID]</InArgument>
+                              </ui:InvokeWorkflowFile.Arguments>
+                            </ui:InvokeWorkflowFile>
+                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_RecordDisbursement - Invoke Workflow File (Sub_RecordDisbursement.xaml)" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_17" UnSafe="False" WorkflowFileName="Sub_RecordDisbursement.xaml">
+                              <ui:InvokeWorkflowFile.Arguments>
+                                <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[contractOK]</OutArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+                                <InArgument x:TypeArguments="x:Decimal" x:Key="monthlyEMI">[calculatedEMI]</InArgument>
+                                <InArgument x:TypeArguments="x:Int32" x:Key="tenureMonths">[approvedTenure]</InArgument>
+                                <InArgument x:TypeArguments="x:Decimal" x:Key="interestRate">[approvedRate]</InArgument>
+                                <InArgument x:TypeArguments="x:Decimal" x:Key="disbursementAmount">[approvedAmt]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="loanAccountNumber">[newContractID]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="applicantEmail">[currentEmail]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="applicantName">[currentApplicantName]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="applicationID">[currentAppID]</InArgument>
+                              </ui:InvokeWorkflowFile.Arguments>
+                            </ui:InvokeWorkflowFile>
+                            <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Int32">[itemsApproved]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">[itemsApproved + 1]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_SetQueueItemStatus - Invoke Workflow File (Sub_SetQueueItemStatus.xaml)" sap:VirtualizedContainerService.HintSize="416,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_19" UnSafe="False" WorkflowFileName="Sub_SetQueueItemStatus.xaml">
+                              <ui:InvokeWorkflowFile.Arguments>
+                                <InArgument x:TypeArguments="x:String" x:Key="errorMessage">
+                                  <Literal x:TypeArguments="x:String" Value="" />
+                                </InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="status">Successful</InArgument>
+                                <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[dbOK]</OutArgument>
+                              </ui:InvokeWorkflowFile.Arguments>
+                            </ui:InvokeWorkflowFile>
+                          </Sequence>
+                        </If.Then>
+                        <If.Else>
+                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                    </Sequence>
+                  </If.Else>
+                </If>
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </ui:InterruptibleDoWhile.Body>
+      <ui:InterruptibleDoWhile.Condition>
+        <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="loopActive AndAlso itemsProcessed &lt; queueMaxItems" />
+      </ui:InterruptibleDoWhile.Condition>
+    </ui:InterruptibleDoWhile>
+    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="556.8,122.4" sap2010:WorkflowViewState.IdRef="WriteLine_3" Text="[&quot;Robot 2 Complete! Processed: &quot; &amp; itemsProcessed.ToString() &amp;&#xD;&#xA;&quot; Approved: &quot; &amp; itemsApproved.ToString() &amp;&#xD;&#xA;&quot; Rejected: &quot; &amp; itemsRejected.ToString()]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_RotateLogs - Invoke Workflow File (Sub_RotateLogs.xaml)" sap:VirtualizedContainerService.HintSize="556.8,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_20" UnSafe="False" WorkflowFileName="Sub_RotateLogs.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="success">[dbOK]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Sub_GenerateDailyReport - Invoke Workflow File (Sub_GenerateDailyReport.xaml)" sap:VirtualizedContainerService.HintSize="556.8,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_21" UnSafe="False" WorkflowFileName="Sub_GenerateDailyReport.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="success" />
+        <InArgument x:TypeArguments="x:String" x:Key="connectionString">[databaseConnectionString]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="ticketCount">[itemsProcessed]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="errorCount">[itemsRejected]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="successCount">[itemsApproved]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="processedCount">[itemsProcessed]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+  </Sequence>
+</Activity>

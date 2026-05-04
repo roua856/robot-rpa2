@@ -1,0 +1,221 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Sub_CalculateCreditScore" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/python" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sma="clr-namespace:System.Management.Automation;assembly=System.Management.Automation" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="scoreBreakdownJSON" Type="OutArgument(x:String)" />
+    <x:Property Name="ltiRatio" Type="OutArgument(x:Decimal)" />
+    <x:Property Name="dtiRatio" Type="OutArgument(x:Decimal)" />
+    <x:Property Name="riskLevel" Type="OutArgument(x:String)" />
+    <x:Property Name="creditScore" Type="OutArgument(x:Int32)" />
+    <x:Property Name="existingDebtMonthly" Type="InArgument(x:Decimal)" />
+    <x:Property Name="loanType" Type="InArgument(x:String)" />
+    <x:Property Name="employmentStatus" Type="InArgument(x:String)" />
+    <x:Property Name="loanAmountRequested" Type="InArgument(x:Decimal)" />
+    <x:Property Name="monthlyIncome" Type="InArgument(x:Decimal)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Sub_CalculateCreditScore_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Python</x:String>
+      <x:String>UiPath.Python.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Management.Automation</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.Python</AssemblyReference>
+      <AssemblyReference>UiPath.Python.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>System.Management.Automation</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Sub_CalculateCreditScore" sap:VirtualizedContainerService.HintSize="618,1164" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:IEnumerable(sma:PSObject)" Name="mlArguments" />
+      <Variable x:TypeArguments="x:String" Name="mlJsonResult" />
+      <Variable x:TypeArguments="p:PythonObject" Name="pyScript" />
+      <Variable x:TypeArguments="x:String" Name="debugOutput" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="451.2,1140.8" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Essayer" sap:VirtualizedContainerService.HintSize="449.6,370.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="Try&#xD;&#xA;    Dim inc As String = If(monthlyIncome &gt; 0, monthlyIncome.ToString(), &quot;50000&quot;)&#xD;&#xA;    Dim loan As String = If(loanAmountRequested &gt; 0, loanAmountRequested.ToString(), &quot;500000&quot;)&#xD;&#xA;    Dim debt As String = If(existingDebtMonthly &gt; 0, existingDebtMonthly.ToString(), &quot;5000&quot;)&#xD;&#xA;    Dim emp As String = If(String.IsNullOrEmpty(employmentStatus), &quot;Employed&quot;, employmentStatus)&#xD;&#xA;    Dim ltype As String = If(String.IsNullOrEmpty(loanType), &quot;Personal&quot;, loanType)&#xD;&#xA;&#xD;&#xA;    Dim proc As New System.Diagnostics.Process()&#xD;&#xA;    proc.StartInfo.FileName = &quot;C:\Users\hjghy\anaconda3\python.exe&quot;&#xD;&#xA;    proc.StartInfo.Arguments = &quot;C:\RPA\Robot2\ML\ML_CreditScore.py &quot; &amp; inc &amp; &quot; &quot; &amp; loan &amp; &quot; &quot; &amp; debt &amp; &quot; &quot; &amp; emp &amp; &quot; &quot; &amp; ltype&#xD;&#xA;    proc.StartInfo.UseShellExecute = False&#xD;&#xA;    proc.StartInfo.RedirectStandardOutput = True&#xD;&#xA;    proc.StartInfo.RedirectStandardError = True&#xD;&#xA;    proc.StartInfo.CreateNoWindow = True&#xD;&#xA;    proc.Start()&#xD;&#xA;    Dim mlOutput As String = proc.StandardOutput.ReadToEnd()&#xD;&#xA;    Dim mlError As String = proc.StandardError.ReadToEnd()&#xD;&#xA;    proc.WaitForExit()&#xD;&#xA;    System.IO.File.WriteAllText(&quot;C:\RPA\Robot2\ML\debug.txt&quot;, &quot;OUTPUT:&quot; &amp; mlOutput &amp; &quot; |ERROR:&quot; &amp; mlError)&#xD;&#xA;    If String.IsNullOrEmpty(mlOutput.Trim()) Then&#xD;&#xA;        creditScore = 50&#xD;&#xA;        riskLevel = &quot;Medium&quot;&#xD;&#xA;        dtiRatio = 0&#xD;&#xA;        ltiRatio = 0&#xD;&#xA;        scoreBreakdownJSON = &quot;{}&quot;&#xD;&#xA;    Else&#xD;&#xA;        Dim result = Newtonsoft.Json.Linq.JObject.Parse(mlOutput.Trim())&#xD;&#xA;        creditScore = CInt(result(&quot;creditScore&quot;))&#xD;&#xA;        riskLevel = result(&quot;riskLevel&quot;).ToString()&#xD;&#xA;        dtiRatio = CDec(result(&quot;dtiRatio&quot;))&#xD;&#xA;        ltiRatio = CDec(result(&quot;ltiRatio&quot;))&#xD;&#xA;        scoreBreakdownJSON = mlOutput.Trim()&#xD;&#xA;    End If&#xD;&#xA;Catch ex As Exception&#xD;&#xA;    creditScore = 50&#xD;&#xA;    riskLevel = &quot;Medium&quot;&#xD;&#xA;    dtiRatio = 0&#xD;&#xA;    ltiRatio = 0&#xD;&#xA;    scoreBreakdownJSON = &quot;{}&quot;&#xD;&#xA;    System.IO.File.WriteAllText(&quot;C:\RPA\Robot2\ML\debug.txt&quot;, &quot;EXCEPTION:&quot; &amp; ex.Message)&#xD;&#xA;End Try" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,196.8" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="monthlyIncome">
+                <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="monthlyIncome" />
+              </InArgument>
+              <OutArgument x:TypeArguments="x:Int32" x:Key="creditScore">
+                <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="creditScore" />
+              </OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="riskLevel">
+                <VisualBasicReference x:TypeArguments="x:String" ExpressionText="riskLevel" />
+              </OutArgument>
+              <OutArgument x:TypeArguments="x:Decimal" x:Key="dtiRatio">
+                <VisualBasicReference x:TypeArguments="x:Decimal" ExpressionText="dtiRatio" />
+              </OutArgument>
+              <OutArgument x:TypeArguments="x:Decimal" x:Key="ltiRatio">
+                <VisualBasicReference x:TypeArguments="x:Decimal" ExpressionText="ltiRatio" />
+              </OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="scoreBreakdownJSON">
+                <VisualBasicReference x:TypeArguments="x:String" ExpressionText="scoreBreakdownJSON" />
+              </OutArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="loanAmountRequested">
+                <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="loanAmountRequested" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="existingDebtMonthly">
+                <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="existingDebtMonthly" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="employmentStatus">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="employmentStatus" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="loanType">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="loanType" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="debugOutput">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="debugOutput" />
+              </InArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+          <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="WriteLine_2" Text="[&quot;Credit Score: &quot; &amp; creditScore.ToString() &amp;&#xD;&#xA;&quot; | Risk: &quot; &amp; riskLevel &amp;&#xD;&#xA;&quot; | DTI: &quot; &amp; dtiRatio.ToString() &amp;&#xD;&#xA;&quot; | LTI: &quot; &amp; ltiRatio.ToString() &amp;&#xD;&#xA;&quot; | Repay Probability: &quot; &amp; Newtonsoft.Json.Linq.JObject.Parse(scoreBreakdownJSON)(&quot;repayProbability&quot;).ToString() &amp; &quot;%&quot;]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,522.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[creditScore]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[riskLevel]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["High"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="WriteLine_1" Text="[&quot;Credit score error: &quot; + exception.Message]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Enfin" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

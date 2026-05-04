@@ -1,0 +1,2 @@
+OUTPUT:{"creditScore": 75, "riskLevel": "Medium", "dtiRatio": 0.2667, "ltiRatio": 0.8333, "repayProbability": 75.1}
+ |ERROR:
